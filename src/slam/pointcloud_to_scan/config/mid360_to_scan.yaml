@@ -1,0 +1,27 @@
+pointcloud_to_laserscan:
+  ros__parameters:
+    target_frame: livox_level_frame
+    transform_tolerance: 0.05
+    min_height: -0.16
+    max_height: 0.36
+    angle_min: -2.63
+    angle_max: 2.63
+    angle_increment: 0.00872665
+    scan_time: 0.10
+    range_min: 0.15
+    range_max: 3.50
+    use_inf: true
+    inf_epsilon: 1.0
+
+scan_reprojector:
+  ros__parameters:
+    input_scan: /scan_raw
+    output_scan: /scan
+    target_frame: base_footprint
+    transform_tolerance: 0.05
+    angle_min: -2.63
+    angle_max: 2.63
+    angle_increment: 0.00872665
+    range_min: 0.15
+    range_max: 3.50
+    use_inf: true

@@ -1,0 +1,16 @@
+# gptask/config/aruco_item_map.yaml
+#
+# 固定的 ArUco 编码到物品类别映射。
+# 这份映射是赛前确认好的，运行时不应自动改写。
+#
+# 当前人工确认结果：
+# - marker 1 -> meat
+# - marker 2 -> vegetable
+# - marker 3 -> fruit
+# - marker 4 -> drink
+
+marker_to_class:
+  1: meat
+  2: vegetable
+  3: fruit
+  4: drink

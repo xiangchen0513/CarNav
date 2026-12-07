@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>arm_teleop</name>
+  <version>0.1.0</version>
+  <description>Mobile manipulator arm infrastructure.</description>
+  <maintainer email="xiangchen@todo.todo">xiangchen</maintainer>
+  <license>BSD-3-Clause</license>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <exec_depend>arm_control</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>python3-tk</exec_depend>
+  <exec_depend>python3-pil</exec_depend>
+  <exec_depend>python3-pil.imagetk</exec_depend>
+  <exec_depend>camera_ros2</exec_depend>
+  <exec_depend>camera_config</exec_depend>
+  <test_depend>python3-pytest</test_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

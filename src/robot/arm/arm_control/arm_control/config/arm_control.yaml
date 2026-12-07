@@ -1,0 +1,24 @@
+# No TCP/load writes. Verify the controller's existing calibration before motion.
+xarm_ip: 192.168.31.100
+allow_motion: false
+linear_speed_m_s: 0.10
+angular_speed_rad_s: 0.436332313
+base_linear_speed_m_s: 0.2
+base_angular_speed_rad_s: 0.3
+command_timeout_sec: 0.25
+controller_duration_sec: 0.15
+feedback_timeout_sec: 0.5
+# Handshake only; command/feedback watchdogs remain active throughout enabling.
+enable_timeout_sec: 3.0
+stationary_time_sec: 0.4
+control_rate_hz: 25.0
+gripper_open: 850
+gripper_close: 450
+# Maximum SDK command value (100% on the teleop slider).
+gripper_speed: 5000
+# Commands without an explicit speed keep their original default.
+gripper_default_speed: 1500
+# Optional verified TCP XYZ bounds in arm-base meters. Empty means no box guard.
+# This is NOT obstacle avoidance or a swept-volume collision check.
+workspace_min_m: []
+workspace_max_m: []

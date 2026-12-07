@@ -1,0 +1,15 @@
+/build/
+/install/
+/log/
+/.codex
+/.agents
+/.aws/
+/.pytest_cache
+/.vscode
+/debug_bags/
+**/__pycache__/
+*.pyc
+/src/docs/old_docs
+/src/docs/本机随记.md
+/src/map
+/src/robot/camera/camera_ros2/realsense-ros/

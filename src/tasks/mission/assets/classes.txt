@@ -1,0 +1,4 @@
+vegetable
+fruit
+meat
+drink

@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>bringup</name>
+  <version>0.0.0</version>
+  <description>Top-level launch package for CarNav.</description>
+  <maintainer email="xiangchen@todo.todo">xiangchen</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>camera_ros2</exec_depend>
+  <exec_depend>camera_config</exec_depend>
+  <exec_depend>mycar_description</exec_depend>
+  <exec_depend>carto_mapping</exec_depend>
+  <exec_depend>carto_localization</exec_depend>
+  <exec_depend>carto_navigation</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>livox_ros_driver2</exec_depend>
+  <exec_depend>pointcloud_to_scan</exec_depend>
+  <exec_depend>serial_to_stm_py</exec_depend>
+  <exec_depend>xarm_control</exec_depend>
+  <exec_depend>arm_control</exec_depend>
+  <exec_depend>arm_teleop</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>teleop_twist_keyboard</exec_depend>
+  <exec_depend>wit_ros2_imu</exec_depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+  <test_depend>ament_cmake_pytest</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

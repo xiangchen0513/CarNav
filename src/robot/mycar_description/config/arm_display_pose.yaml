@@ -1,0 +1,11 @@
+arm_display_pose:
+  ros__parameters:
+    # Display only. Revolute joint angles in radians; not a motion target.
+    zeros:
+      xarm_joint1: -0.0698131701
+      xarm_joint2: -1.6406094969
+      xarm_joint3: -0.0453785606
+      xarm_joint4: -0.0087266463
+      xarm_joint5: 1.6964600329
+      xarm_joint6: -0.0401425728
+      xarm_drive_joint: 0.0

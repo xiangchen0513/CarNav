@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -e
+
+repeat_configured=false
+repeat_delay_ms="${TELEOP_REPEAT_DELAY_MS:-150}"
+repeat_rate_hz="${TELEOP_REPEAT_RATE_HZ:-30}"
+
+if command -v xset >/dev/null 2>&1; then
+  if xset r on >/dev/null 2>&1 && xset r rate "${repeat_delay_ms}" "${repeat_rate_hz}" >/dev/null 2>&1; then
+    repeat_configured=true
+    trap 'xset r rate 500 25 >/dev/null 2>&1 || true' EXIT
+  fi
+fi
+
+if [ "${repeat_configured}" = true ]; then
+  echo "keyboard repeat: xset r rate ${repeat_delay_ms} ${repeat_rate_hz}"
+else
+  echo "keyboard repeat: xset unavailable or DISPLAY not accessible"
+fi
+
+if [ "$#" -eq 0 ]; then
+  set -- --ros-args \
+    -p speed:=0.2 \
+    -p turn:=0.3 \
+    -p repeat_rate:=30.0 \
+    -p key_timeout:=0.2
+fi
+
+ros2 run teleop_twist_keyboard teleop_twist_keyboard "$@"

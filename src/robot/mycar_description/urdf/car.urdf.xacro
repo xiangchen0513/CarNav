@@ -1,0 +1,345 @@
+<!-- <?xml version="1.0" encoding="utf-8"?> -->
+
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot xmlns:xacro="http://ros.org/wiki/xacro" name="car">
+    <xacro:arg name="include_arm" default="true" />
+    <xacro:arg name="arm_xyz" default="0 0 0" />
+    <xacro:arg name="arm_rpy" default="0 0 0" />
+    
+    <!-- 定义亮白色材质 -->
+    <material name="bright_white">
+        <color rgba="1.0 1.0 1.0 1.0"/>
+    </material>
+    
+    <!-- 定义深灰色材质（用于其他部件） -->
+    <material name="dark_grey">
+        <color rgba="0.2 0.2 0.2 1.0"/>
+    </material>
+    
+    <!-- 1. 添加 base_footprint 作为新的基准坐标 -->
+    <link name="base_footprint">
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <mass value="0.01" />  <!-- 质量可以设为很小，避免影响仿真 -->
+        <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6" />
+      </inertial>
+    </link>
+
+    <!-- 2. 修正 base_link，使其参考 base_footprint -->
+    <joint name="base_fix" type="fixed">
+      <parent link="base_footprint"/>  
+      <child link="base_link"/>
+      <origin xyz="0.0 0.0 0.075564" rpy="0 0 0"/>  <!-- 修正 base_link 偏移 -->
+    </joint>
+
+    <link name="base_link">
+        <inertial>
+            <origin xyz="0.00900484767780804 0.000409161698318949 0.0280903129634715" rpy="0 0 0" />
+            <mass value="1.63917314837347" />
+            <inertia ixx="0.00454557603053735" ixy="7.2032881589211E-08" ixz="-3.92540639062701E-10" iyy="0.00160806164635089" iyz="6.16047622749092E-08" izz="0.00587474832565588" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="package://mycar_description/meshes/base_link.STL" />
+            </geometry>
+            <material name="bright_white"/>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="package://mycar_description/meshes/base_link.STL" />
+            </geometry>
+        </collision>
+    </link>
+    
+    <link name="front_left_link">
+        <inertial>
+            <origin xyz="1.17759898053404E-05 1.64671294812513E-05 -0.0196367434659997" rpy="0 0 0" />
+            <mass value="0.236385031250797" />
+            <inertia ixx="0.000110210998321045" ixy="-3.04600312613201E-07" ixz="-1.61768399922213E-07" iyy="0.00011000271747599" iyz="1.15411121742737E-07" izz="0.000197372356614453" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="package://mycar_description/meshes/front_left_link.STL" />
+            </geometry>
+            <material name="bright_white"/>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <cylinder radius="0.0753" length="0.042"/>
+            </geometry>
+        </collision>
+    </link>
+    
+    <joint name="front_left_joint" type="fixed">
+        <origin xyz="0.186 0.239 0.0" rpy="0 0 0" />
+        <parent link="base_link" />
+        <child link="front_left_link" />
+        <axis xyz="0 0 0" />
+    </joint>
+    
+    <link name="front_right_link">
+        <inertial>
+            <origin xyz="8.23626751507434E-05 4.64270552698043E-05 0.0196594817170253" rpy="0 0 0" />
+            <mass value="0.236386499304738" />
+            <inertia ixx="0.000110179660012717" ixy="3.13235506954054E-07" ixz="2.99825619688323E-08" iyy="0.000110036345967752" iyz="-3.76324489151524E-08" izz="0.000197374633724688" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="package://mycar_description/meshes/front_right_link.STL" />
+            </geometry>
+            <material name="bright_white"/>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <cylinder radius="0.0753" length="0.042"/>
+            </geometry>
+        </collision>
+    </link>
+    
+    <joint name="front_right_joint" type="fixed">
+        <origin xyz="0.186 -0.239 0.0" rpy="0 0 0" />
+        <parent link="base_link" />
+        <child link="front_right_link" />
+        <axis xyz="0 0 0" />
+    </joint>
+    
+    <link name="back_left_link">
+        <inertial>
+            <origin xyz="8.31866924723423E-05 -0.000361491624979227 -0.0166529407539766" rpy="0 0 0" />
+            <mass value="0.263160510530546" />
+            <inertia ixx="0.000119233976389924" ixy="2.13076349205238E-07" ixz="1.70521657570622E-08" iyy="0.000116006866752681" iyz="-4.49934976405044E-08" izz="0.000211662722357647" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="package://mycar_description/meshes/back_left_link.STL" />
+            </geometry>
+            <material name="bright_white"/>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <cylinder radius="0.0753" length="0.042"/>
+            </geometry>
+        </collision>
+    </link>
+    
+    <joint name="back_left_joint" type="fixed">
+        <origin xyz="-0.186 0.239 0.0" rpy="0 0 0" />
+        <parent link="base_link" />
+        <child link="back_left_link" />
+        <axis xyz="0 0 0" />
+    </joint>
+    
+    <link name="back_right_link">
+        <inertial>
+            <origin xyz="1.1776043104178E-05 1.64687997809554E-05 0.0198632564752425" rpy="0 0 0" />
+            <mass value="0.236385029412392" />
+            <inertia ixx="0.000110210996502484" ixy="-3.04599124278066E-07" ixz="-1.61768474868393E-07" iyy="0.000110002715629189" iyz="1.1541826749295E-07" izz="0.000197372353011731" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="package://mycar_description/meshes/back_right_link.STL" />
+            </geometry>
+            <material name="bright_white"/>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <cylinder radius="0.0753" length="0.042"/>
+            </geometry>
+        </collision>
+    </link>
+    
+    <joint name="back_right_joint" type="fixed">
+        <origin xyz="-0.186 -0.239 0.0" rpy="0 0 0" />
+        <parent link="base_link" />
+        <child link="back_right_link" />
+        <axis xyz="0 0 0" />
+    </joint>
+
+    <link name="board">
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <mass value="0.01" />
+            <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="package://mycar_description/meshes/board.STL" />
+            </geometry>
+            <material name="bright_white"/>
+        </visual>
+    </link>
+
+    <joint name="board_joint" type="fixed">
+        <origin xyz="0.316 0 -0.023564" rpy="0 0 0" />
+        <parent link="base_link" />
+        <child link="board" />
+    </joint>
+
+    <link name="support">
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <mass value="0.01" />
+            <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="package://mycar_description/meshes/support.STL" />
+            </geometry>
+            <material name="bright_white"/>
+        </visual>
+    </link>
+
+    <joint name="support_joint" type="fixed">
+        <origin xyz="0.316 0 -0.023564" rpy="0 0 0" />
+        <parent link="base_link" />
+        <child link="support" />
+    </joint>
+
+    <link name="livox_frame">
+        <inertial>
+            <origin xyz="0.0077192 0.00012032 -0.010702" rpy="0 0 0" />
+            <mass value="0.16249" />
+            <inertia ixx="7.2364E-05" ixy="2.8411E-07" ixz="1.5727E-05" iyy="0.0001121" iyz="-4.0098E-07" izz="0.00013004" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="1.5707963268 0 3.1415926536" />
+            <geometry>
+                <mesh filename="package://mycar_description/meshes/mid360.STL" scale="0.001 0.001 0.001" />
+            </geometry>
+            <material name="dark_grey"/>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="1.5707963268 0 3.1415926536" />
+            <geometry>
+                <mesh filename="package://mycar_description/meshes/mid360.STL" scale="0.001 0.001 0.001" />
+            </geometry>
+        </collision>
+    </link>
+    
+    <joint name="livox_joint" type="fixed">
+        <origin xyz="0.278 0.0 0.163" rpy="0 0.3490658504 0" />
+        <parent link="base_link" />
+        <child link="livox_frame" />
+        <axis xyz="0 0 0" />
+    </joint>
+
+    <link name="livox_level_frame">
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <mass value="0.01" />
+            <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6" />
+        </inertial>
+    </link>
+
+    <joint name="livox_level_joint" type="fixed">
+        <origin xyz="0.278 0.0 0.163" rpy="0 0 0" />
+        <parent link="base_link" />
+        <child link="livox_level_frame" />
+        <axis xyz="0 0 0" />
+    </joint>
+
+    <link name="imu_link">
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <mass value="0.05" />
+            <inertia ixx="1e-5" iyy="1e-5" izz="1e-5" ixy="0.0" ixz="0.0" iyz="0.0" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <box size="0.037 0.055 0.023" />  <!-- 长宽高，单位为米 -->
+            </geometry>
+            <material name="dark_grey"/>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <box size="0.037 0.055 0.023" />
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="imu_joint" type="fixed">
+        <origin xyz="0.274 0 0.004436" rpy="0 0 0" />
+        <parent link="base_link" />
+        <child link="imu_link" />
+    </joint>
+
+ <!-- <link
+    name="camera">
+    <inertial>
+      <origin
+        xyz="-0.020313 2.6086E-05 -1.2986E-09"
+        rpy="0 0 0" />
+      <mass
+        value="0.018279" />
+      <inertia
+        ixx="3.2476E-06"
+        ixy="-2.1188E-09"
+        ixz="1.3504E-13"
+        iyy="2.4033E-06"
+        iyz="-2.3775E-13"
+        izz="2.3911E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://mycar_description/meshes/camera_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.3 0.3 0.3 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://mycar_description/meshes/camera_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="camera_joint"
+    type="fixed">
+    <origin
+      xyz="0.2322 -0.00046229 0.2183"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="camera" />
+    <axis
+      xyz="0 0 0" />
+  </joint> -->
+    <xacro:if value="$(arg include_arm)">
+        <xacro:include filename="$(find xarm_description)/urdf/xarm_device_macro.xacro" />
+        <xacro:xarm_device
+            prefix="xarm_" hw_ns="xarm" dof="6" robot_type="xarm"
+            attach_to="base_link" attach_xyz="$(arg arm_xyz)" attach_rpy="$(arg arm_rpy)"
+            create_attach_link="false" add_gripper="true"
+            add_realsense_d435i="true" add_d435i_links="true" mesh_suffix="stl"
+            ros2_control_plugin="uf_robot_hardware/UFRobotFakeSystemHardware"
+            load_gazebo_plugin="false" />
+    </xacro:if>
+</robot>

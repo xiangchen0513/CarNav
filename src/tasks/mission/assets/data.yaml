@@ -1,0 +1,9 @@
+path: /home/wyh/CAMERA/dataset
+train: images/train
+val: images/val
+
+names:
+  0: vegetable
+  1: fruit
+  2: meat
+  3: drink

@@ -1,0 +1,36 @@
+# Existing calibration preserved. Camera optical -> arm end reference frame.
+# Exact end/TCP frame must be checked against the original calibration setup.
+camera:
+  intrinsics:
+    - [610.180, 0.000, 314.694]
+    - [0.000, 610.833, 247.336]
+    - [0.000, 0.000, 1.000]
+  dist_coeffs: [0.0, 0.0, 0.0, 0.0, 0.0]
+  # Translation in meters. Not a fixed camera -> robot base transform.
+  extrinsics_cam2gripper:
+    - [-0.02577103, -0.99823327, -0.05353683, 0.065698]
+    - [0.99959993, -0.02510791, -0.01302222, -0.0329075]
+    - [0.01165502, -0.05385101, 0.99848096, -0.15833409]
+    - [0.0, 0.0, 0.0, 1.0]
+stream:
+  width: 640
+  height: 480
+  fps: 15
+  align_depth_to_color: true
+capture:
+  timeout_sec: 5.0
+preview:
+  fps: 5
+  max_width: 320
+  max_height: 240
+  stale_timeout_sec: 1.0
+  depth_max_mm: 2000
+ros:
+  namespace: camera
+  name: camera
+  color_topic: /camera/camera/color/image_raw
+  depth_topic: /camera/camera/aligned_depth_to_color/image_raw
+  # Existing SENSOR_DATA QoS: best effort, volatile, keep last 5.
+  qos_depth: 5
+  sync_queue_size: 10
+  sync_slop_sec: 0.03
